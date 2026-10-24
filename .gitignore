@@ -1,0 +1,36 @@
+# Environment / secrets
+.env
+.env.*
+!*.env.example
+backend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Data / vector store
+backend/data/
+data/
+*.db
+*.sqlite3
+
+# Node
+node_modules/
+frontend/dist/
+dist/
+.vite/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
