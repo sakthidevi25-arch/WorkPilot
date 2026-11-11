@@ -1,0 +1,40 @@
+
+using System;
+
+namespace PalindromeExample
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.Write("Enter a word: ");
+            string input = Console.ReadLine();
+
+            if (IsPalindrome(input))
+            {
+                Console.WriteLine(input + " is a Palindrome");
+            }
+            else
+            {
+                Console.WriteLine(input + " is not a Palindrome");
+            }
+
+            Console.ReadLine();
+        }
+
+        static bool IsPalindrome(string input)
+        {
+            string reversed = "";
+
+            for (int i = input.Length - 1; i >= 0; i--)
+            {
+                reversed += input[i];
+            }
+
+            return input.Equals(
+                reversed,
+                StringComparison.OrdinalIgnoreCase
+            );
+        }
+    }
+}
