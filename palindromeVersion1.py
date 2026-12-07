@@ -1,16 +1,17 @@
-# Palindrome Program in Python
-# A palindrome reads the same forward and backward.
+# Prime Number Program in Python
 
-text = input("Enter a word or sentence: ")
+number = int(input("Enter an integer: "))
 
-# Remove spaces and make the text lowercase
-cleaned_text = text.replace(" ", "").lower()
-
-# Reverse the text
-reversed_text = cleaned_text[::-1]
-
-# Compare the original and reversed text
-if cleaned_text == reversed_text:
-    print("It is a palindrome.")
+if number < 2:
+    is_prime = False
 else:
-    print("It is not a palindrome.")
+    is_prime = True
+    for divisor in range(2, int(number ** 0.5) + 1):
+        if number % divisor == 0:
+            is_prime = False
+            break
+
+if is_prime:
+    print(f"{number} is a prime number.")
+else:
+    print(f"{number} is not a prime number.")
