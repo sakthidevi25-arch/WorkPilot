@@ -1,40 +1,48 @@
-
 using System;
 
-namespace PalindromeExample
+namespace BubbleSortExample
 {
     class Program
     {
         static void Main(string[] args)
         {
-            Console.Write("Enter a word: ");
-            string input = Console.ReadLine();
+            int[] numbers = { 64, 34, 25, 12, 22, 11, 90 };
 
-            if (IsPalindrome(input))
-            {
-                Console.WriteLine(input + " is a Palindrome");
-            }
-            else
-            {
-                Console.WriteLine(input + " is not a Palindrome");
-            }
+            Console.WriteLine("Original array:");
+            PrintArray(numbers);
+
+            BubbleSort(numbers);
+
+            Console.WriteLine("\nSorted array:");
+            PrintArray(numbers);
 
             Console.ReadLine();
         }
 
-        static bool IsPalindrome(string input)
+        static void BubbleSort(int[] arr)
         {
-            string reversed = "";
-
-            for (int i = input.Length - 1; i >= 0; i--)
+            int n = arr.Length;
+            for (int i = 0; i < n - 1; i++)
             {
-                reversed += input[i];
+                for (int j = 0; j < n - i - 1; j++)
+                {
+                    if (arr[j] > arr[j + 1])
+                    {
+                        int temp = arr[j];
+                        arr[j] = arr[j + 1];
+                        arr[j + 1] = temp;
+                    }
+                }
             }
+        }
 
-            return input.Equals(
-                reversed,
-                StringComparison.OrdinalIgnoreCase
-            );
+        static void PrintArray(int[] arr)
+        {
+            foreach (int item in arr)
+            {
+                Console.Write(item + " ");
+            }
+            Console.WriteLine();
         }
     }
 }
